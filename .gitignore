@@ -22,4 +22,4 @@ Release/
 # Misc
 *.user
 *.suo
-/RandomTests/TestRandom.cpp
+/RandomTests/
