@@ -12,22 +12,22 @@ public:
 	void ResetSeed(); // Uses random_device to create new seed for mt19937 generator
 
 	// Range Setting Functions
-	void SetRangeDouble(double min, double max);
-	void SetRangeFloat(float min, float max);
-	void SetRangeUInt64(uint64_t min, uint64_t max);
-	void SetRangeInt(int min, int max);
+	void SetRangeDouble(double min, double max); // Stored double range is [min, max)
+	void SetRangeFloat(float min, float max);    // Stored float range is [min, max)
+	void SetRangeUInt64(uint64_t min, uint64_t max); // Stored uint64 range is [min, max]
+	void SetRangeInt(int min, int max);              // Stored int range is [min, max]
 
 	void ResetRanges(); // Reset all ranges
 
 	// Random Functions, uses stored range values, OR range can be set within function call using overload
 	double   Double();
-	double   Double(double min, double max);
+	double   Double(double min, double max); // Double between [min, max)
 	float    Float();
-	float    Float(float min, float max);
+	float    Float(float min, float max);    // Float between [min, max)
 	uint64_t uInt64();
-	uint64_t uInt64(uint64_t min, uint64_t max);
+	uint64_t uInt64(uint64_t min, uint64_t max); // uint64 between [min, max]
 	int      Int();
-	int      Int(int min, int max);
+	int      Int(int min, int max);              // Int between [min, max]
 
 private:
 	static uint64_t Seed(); // Generate 64 bit seed
@@ -35,8 +35,8 @@ private:
 private:
 	std::mt19937_64 mGenerator; // 64 Bit PRNG
 
-	std::uniform_real_distribution<double>  mDoubleDistribution; // [0, 1]
-	std::uniform_real_distribution<float>   mFloatDistribution;  // [0, 1]
+	std::uniform_real_distribution<double>  mDoubleDistribution; // [0, 1)
+	std::uniform_real_distribution<float>   mFloatDistribution;  // [0, 1)
 	std::uniform_int_distribution<uint64_t> mUInt64Distribution; // [0, 2^64 - 1]
 	std::uniform_int_distribution<int>      mIntDistribution;    // [INT_MIN, INT_MAX]
 };
@@ -49,8 +49,7 @@ inline CRandom::CRandom()
 	, mFloatDistribution(0.0f, 1.0f)
 	, mUInt64Distribution(0, std::numeric_limits<uint64_t>::max())
 	, mIntDistribution(std::numeric_limits<int>::lowest(), std::numeric_limits<int>::max())
-{
-}
+{}
 
 inline void CRandom::ResetSeed()
 {
